@@ -10,43 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ComponentsButtonRouteImport } from './routes/components.button'
+import { Route as DemoIndexRouteImport } from './routes/demo/index'
+import { Route as DemoInputRouteImport } from './routes/demo/input'
+import { Route as DemoButtonRouteImport } from './routes/demo/button'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ComponentsButtonRoute = ComponentsButtonRouteImport.update({
-  id: '/components/button',
-  path: '/components/button',
+const DemoIndexRoute = DemoIndexRouteImport.update({
+  id: '/demo/',
+  path: '/demo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoInputRoute = DemoInputRouteImport.update({
+  id: '/demo/input',
+  path: '/demo/input',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoButtonRoute = DemoButtonRouteImport.update({
+  id: '/demo/button',
+  path: '/demo/button',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/components/button': typeof ComponentsButtonRoute
+  '/demo/button': typeof DemoButtonRoute
+  '/demo/input': typeof DemoInputRoute
+  '/demo/': typeof DemoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/components/button': typeof ComponentsButtonRoute
+  '/demo/button': typeof DemoButtonRoute
+  '/demo/input': typeof DemoInputRoute
+  '/demo': typeof DemoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/components/button': typeof ComponentsButtonRoute
+  '/demo/button': typeof DemoButtonRoute
+  '/demo/input': typeof DemoInputRoute
+  '/demo/': typeof DemoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/components/button'
+  fullPaths: '/' | '/demo/button' | '/demo/input' | '/demo/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/components/button'
-  id: '__root__' | '/' | '/components/button'
+  to: '/' | '/demo/button' | '/demo/input' | '/demo'
+  id: '__root__' | '/' | '/demo/button' | '/demo/input' | '/demo/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ComponentsButtonRoute: typeof ComponentsButtonRoute
+  DemoButtonRoute: typeof DemoButtonRoute
+  DemoInputRoute: typeof DemoInputRoute
+  DemoIndexRoute: typeof DemoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,11 +78,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/components/button': {
-      id: '/components/button'
-      path: '/components/button'
-      fullPath: '/components/button'
-      preLoaderRoute: typeof ComponentsButtonRouteImport
+    '/demo/': {
+      id: '/demo/'
+      path: '/demo'
+      fullPath: '/demo/'
+      preLoaderRoute: typeof DemoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/input': {
+      id: '/demo/input'
+      path: '/demo/input'
+      fullPath: '/demo/input'
+      preLoaderRoute: typeof DemoInputRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/button': {
+      id: '/demo/button'
+      path: '/demo/button'
+      fullPath: '/demo/button'
+      preLoaderRoute: typeof DemoButtonRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -70,7 +104,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ComponentsButtonRoute: ComponentsButtonRoute,
+  DemoButtonRoute: DemoButtonRoute,
+  DemoInputRoute: DemoInputRoute,
+  DemoIndexRoute: DemoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

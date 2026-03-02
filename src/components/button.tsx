@@ -7,7 +7,7 @@ focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructi
 */
 
 const buttonVariants = tv({
-  base: 'relative inline-flex w-full max-w-fit items-center justify-center gap-2 rounded-md bg-clip-padding text-sm font-medium shadow-md transition-all duration-300 select-none hover:cursor-pointer hover:will-change-transform focus-visible:ring-0 focus-visible:outline-2 active:duration-30 disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*="size-"])]:size-4',
+  base: 'relative inline-flex w-full max-w-fit items-center justify-center gap-2 rounded-md bg-clip-padding text-sm font-medium shadow-md outline-inherit transition-all duration-300 select-none hover:cursor-pointer focus-visible:outline-1 focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*="size-"])]:size-4',
   variants: {
     variant: {
       default: 'border-0',
@@ -29,17 +29,20 @@ const buttonVariants = tv({
     {
       variant: 'default',
       color: 'primary',
-      className: 'bg-primary-500 text-white hover:bg-primary-600'
+      className:
+        'bg-primary-500 text-white outline-primary-500 hover:bg-primary-600'
     },
     {
       variant: 'default',
       color: 'secondary',
-      className: 'bg-secondary-500 text-white hover:bg-secondary-600'
+      className:
+        'bg-secondary-500 text-white outline-secondary-500 hover:bg-secondary-600'
     },
     {
       variant: 'default',
       color: 'destructive',
-      className: 'bg-red-500 text-white hover:bg-red-600'
+      className:
+        'bg-destructive-500 outline-destructive-500 hover:bg-destructive-600 text-white'
     },
     {
       variant: 'outline',
@@ -49,7 +52,8 @@ const buttonVariants = tv({
     {
       variant: 'outline',
       color: 'secondary',
-      className: 'border-secondary-500 text-secondary-500 hover:bg-secondary-500/15'
+      className:
+        'border-secondary-500 text-secondary-500 hover:bg-secondary-500/15'
     },
     {
       variant: 'outline',
@@ -84,9 +88,20 @@ type ButtonProps = BaseUiButton.Props &
     className?: string // overriding the className props to avoid type errors, this will disable the function type for className from base-ui, u can use data attributes to achieve the same effect
   }
 
-export const Button = ({ children, variant, size, disabled, color, className, ...props }: ButtonProps) => {
+export const Button = ({
+  children,
+  variant,
+  size,
+  disabled,
+  color,
+  className,
+  ...props
+}: ButtonProps) => {
   return (
-    <BaseUiButton className={buttonVariants({ variant, size, color, className })} {...props}>
+    <BaseUiButton
+      className={buttonVariants({ variant, size, color, className })}
+      {...props}
+    >
       {children}
     </BaseUiButton>
   )
